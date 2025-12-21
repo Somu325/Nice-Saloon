@@ -1,0 +1,150 @@
+/* App Layout */
+.App {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.main-content {
+  flex: 1;
+  padding-top: 80px;
+}
+
+/* Scroll-triggered animations - initially hidden */
+.animate-fade-in-up,
+.animate-fade-in-down,
+.animate-slide-in-left,
+.animate-slide-in-right,
+.animate-scale-in {
+  opacity: 0;
+}
+
+/* When visible, trigger the animation */
+.animate-fade-in-up.animate-visible {
+  animation: fadeInUp 0.8s ease-out forwards;
+}
+
+.animate-fade-in-down.animate-visible {
+  animation: fadeInDown 0.8s ease-out forwards;
+}
+
+.animate-slide-in-left.animate-visible {
+  animation: slideIn 0.8s ease-out forwards;
+}
+
+.animate-slide-in-right.animate-visible {
+  animation: slideIn 0.8s ease-out forwards;
+}
+
+.animate-scale-in.animate-visible {
+  animation: scaleIn 0.6s ease-out forwards;
+}
+
+/* Smooth scrolling for the entire page */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-off-white);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-black);
+  border-radius: var(--radius-full);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-medium-gray);
+}
+
+/* Selection color */
+::selection {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+::-moz-selection {
+  background: var(--color-black);
+  color: var(--color-white);
+}
+
+/* Loading state */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  background: var(--color-black);
+}
+
+.loading-spinner {
+  width: 50px;
+  height: 50px;
+  border: 4px solid rgba(255, 255, 255, 0.3);
+  border-top-color: var(--color-white);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  from {
+    transform: rotate(0deg);
+  }
+
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Focus styles for accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-black);
+  outline-offset: 2px;
+}
+
+/* Reduced motion for accessibility */
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+/* Mobile Responsive */
+@media (max-width: 768px) {
+  .main-content {
+    padding-top: 60px;
+  }
+}
+
+/* Print styles */
+@media print {
+
+  .header,
+  .footer,
+  .fab,
+  .mobile-menu {
+    display: none;
+  }
+
+  .main-content {
+    padding-top: 0;
+  }
+}

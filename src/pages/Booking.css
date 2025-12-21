@@ -1,0 +1,332 @@
+/* Booking Header */
+.booking-header {
+    background: var(--gradient-primary);
+    color: var(--color-text-light);
+    padding: calc(80px + var(--spacing-3xl)) 0 var(--spacing-3xl);
+    text-align: center;
+}
+
+/* Booking Wrapper */
+.booking-wrapper {
+    max-width: 800px;
+    margin: 0 auto;
+    background: var(--color-white);
+    border-radius: var(--radius-xl);
+    box-shadow: var(--shadow-xl);
+    padding: var(--spacing-2xl);
+}
+
+/* Progress Indicator */
+.progress-indicator {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--spacing-3xl);
+    position: relative;
+}
+
+.progress-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--spacing-xs);
+    z-index: 1;
+}
+
+.step-number {
+    width: 50px;
+    height: 50px;
+    border-radius: var(--radius-full);
+    background: var(--color-light-gray);
+    color: var(--color-text-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: var(--text-lg);
+    transition: all var(--transition-base);
+}
+
+.progress-step.active .step-number {
+    background: var(--gradient-primary);
+    color: var(--color-text-light);
+    transform: scale(1.1);
+    box-shadow: var(--shadow-lg);
+}
+
+.progress-step.completed .step-number {
+    background: var(--color-accent);
+    color: var(--color-text-light);
+}
+
+.step-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    color: var(--color-secondary);
+}
+
+.progress-step.active .step-label {
+    color: var(--color-primary);
+}
+
+.progress-line {
+    flex: 1;
+    height: 2px;
+    background: var(--color-light-gray);
+    margin: 0 var(--spacing-sm);
+}
+
+/* Form Steps */
+.booking-form {
+    min-height: 400px;
+}
+
+.form-step {
+    animation: fadeIn 0.3s ease-out;
+}
+
+.form-step h2 {
+    text-align: center;
+    margin-bottom: var(--spacing-2xl);
+    color: var(--color-text-dark);
+}
+
+/* Service Selection */
+.service-selection {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: var(--spacing-md);
+    margin-bottom: var(--spacing-xl);
+}
+
+.service-option {
+    padding: var(--spacing-lg);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-lg);
+    cursor: pointer;
+    transition: border-color var(--transition-base), box-shadow var(--transition-base), background-color var(--transition-base);
+    position: relative;
+    text-align: center;
+    min-height: 120px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+
+.service-option:hover {
+    border-color: var(--color-primary);
+    box-shadow: var(--shadow-md);
+}
+
+.service-option.selected {
+    border-color: var(--color-primary);
+    background: rgba(77, 208, 225, 0.1);
+}
+
+.service-check {
+    position: absolute;
+    top: var(--spacing-xs);
+    right: var(--spacing-xs);
+    width: 24px;
+    height: 24px;
+    background: var(--color-primary);
+    color: var(--color-text-light);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-sm);
+    opacity: 0;
+    transform: scale(0);
+    transition: all var(--transition-base);
+}
+
+.service-option.selected .service-check {
+    opacity: 1;
+    transform: scale(1);
+}
+
+.service-name {
+    font-weight: 600;
+    color: var(--color-text-dark);
+}
+
+/* Date & Time Selection */
+.datetime-selection {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-xl);
+    margin-bottom: var(--spacing-xl);
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-sm);
+}
+
+.form-group label {
+    font-weight: 600;
+    color: var(--color-text-dark);
+    font-size: var(--text-lg);
+}
+
+.form-input {
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-lg);
+    font-size: var(--text-base);
+    font-family: var(--font-primary);
+    transition: all var(--transition-base);
+}
+
+.form-input:focus {
+    outline: none;
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 3px rgba(77, 208, 225, 0.1);
+}
+
+.form-input.error {
+    border-color: #f44336;
+}
+
+.time-slots {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+    gap: var(--spacing-sm);
+}
+
+.time-slot {
+    padding: var(--spacing-md);
+    border: 2px solid var(--color-light-gray);
+    border-radius: var(--radius-lg);
+    text-align: center;
+    cursor: pointer;
+    transition: all var(--transition-base);
+    font-weight: 600;
+}
+
+.time-slot:hover {
+    border-color: var(--color-primary);
+    transform: translateY(-2px);
+}
+
+.time-slot.selected {
+    border-color: var(--color-primary);
+    background: var(--gradient-primary);
+    color: var(--color-text-light);
+}
+
+/* Personal Details */
+.personal-details {
+    display: flex;
+    flex-direction: column;
+    gap: var(--spacing-lg);
+    margin-bottom: var(--spacing-xl);
+}
+
+/* Form Actions */
+.form-actions {
+    display: flex;
+    gap: var(--spacing-md);
+    justify-content: center;
+    margin-top: var(--spacing-2xl);
+}
+
+/* Error Message */
+.error-message {
+    color: #f44336;
+    font-size: var(--text-sm);
+    margin-top: var(--spacing-xs);
+    animation: fadeInDown 0.3s ease-out;
+}
+
+/* Toast Notification */
+.toast-notification {
+    position: fixed;
+    top: 100px;
+    right: var(--spacing-lg);
+    z-index: var(--z-tooltip);
+    animation: slideInRight 0.3s ease-out;
+}
+
+.toast-content {
+    background: var(--color-white);
+    padding: var(--spacing-lg);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-xl);
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-md);
+    min-width: 300px;
+}
+
+.toast-icon {
+    width: 40px;
+    height: 40px;
+    background: #4caf50;
+    color: var(--color-text-light);
+    border-radius: var(--radius-full);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: var(--text-xl);
+    font-weight: 700;
+    flex-shrink: 0;
+}
+
+.toast-text strong {
+    display: block;
+    color: var(--color-text-dark);
+    margin-bottom: var(--spacing-xs);
+}
+
+.toast-text p {
+    color: var(--color-secondary);
+    font-size: var(--text-sm);
+    margin: 0;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .booking-wrapper {
+        padding: var(--spacing-lg);
+    }
+
+    .progress-indicator {
+        flex-direction: column;
+        gap: var(--spacing-md);
+    }
+
+    .progress-line {
+        width: 2px;
+        height: 30px;
+        margin: 0;
+    }
+
+    .step-label {
+        display: none;
+    }
+
+    .service-selection {
+        grid-template-columns: 1fr;
+    }
+
+    .time-slots {
+        grid-template-columns: repeat(3, 1fr);
+    }
+
+    .form-actions {
+        flex-direction: column;
+    }
+
+    .toast-notification {
+        right: var(--spacing-sm);
+        left: var(--spacing-sm);
+    }
+
+    .toast-content {
+        min-width: auto;
+    }
+}

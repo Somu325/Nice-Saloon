@@ -1,0 +1,146 @@
+/* ===================================
+   KEYBOARD ACCESSIBILITY STYLES
+   =================================== */
+
+/* Skip to main content link */
+.skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--color-black);
+    color: var(--color-white);
+    padding: var(--spacing-sm) var(--spacing-md);
+    text-decoration: none;
+    z-index: var(--z-modal);
+    transition: top 0.3s;
+}
+
+.skip-link:focus {
+    top: 0;
+}
+
+/* Enhanced focus states for keyboard navigation */
+*:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 4px;
+    border-radius: var(--radius-sm);
+}
+
+/* Focus styles for interactive elements */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+}
+
+/* Card focus states */
+.service-card-modern:focus-visible,
+.gallery-item-modern:focus-visible,
+.feature-item:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 4px;
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-xl);
+}
+
+/* Navigation focus */
+.nav-link:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 4px;
+    background: rgba(0, 0, 0, 0.05);
+}
+
+/* Button focus with ring effect */
+.btn:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 4px rgba(0, 0, 0, 0.1);
+}
+
+/* Form input focus */
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    border-color: var(--color-black);
+    box-shadow: 0 0 0 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Keyboard-only focus (hide for mouse users) */
+.js-focus-visible :focus:not(.focus-visible) {
+    outline: none;
+}
+
+/* Testimonial dots keyboard navigation */
+.dot-modern:focus-visible {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+    transform: scale(1.3);
+}
+
+/* Mobile menu focus trap */
+.mobile-menu.active {
+    /* Ensure focus stays within menu */
+    position: fixed;
+    inset: 0;
+    z-index: var(--z-modal);
+}
+
+/* Keyboard hint for interactive elements */
+[role="button"]:not(button):focus-visible::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -20px;
+    font-size: var(--text-xs);
+    color: var(--color-gray);
+    white-space: nowrap;
+}
+
+/* Accessible hidden text for screen readers */
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border-width: 0;
+}
+
+/* Focus within containers */
+.service-item:focus-within,
+.feature-item:focus-within {
+    box-shadow: var(--shadow-lg);
+    transform: translateY(-4px);
+}
+
+/* Keyboard navigation indicator */
+body.keyboard-nav *:focus {
+    outline: 2px solid var(--color-black);
+    outline-offset: 2px;
+}
+
+/* Remove focus outline for mouse users */
+body:not(.keyboard-nav) *:focus {
+    outline: none;
+}
+
+/* Add keyboard indicator class on Tab press */
+@media (prefers-reduced-motion: no-preference) {
+    *:focus-visible {
+        transition: outline-offset 0.2s ease;
+    }
+}
+
+/* High contrast mode support */
+@media (prefers-contrast: high) {
+    *:focus-visible {
+        outline-width: 3px;
+        outline-offset: 3px;
+    }
+}
